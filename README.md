@@ -24,14 +24,14 @@ npm run dev        # http://localhost:3000
 - Acceso al Protocolo de Idoneidad (PDF), al registro de revistas observadas y a la consulta por ISSN.
 
 **Congresos**
-- Filtro rápido por línea prioritaria de investigación ULima y por carrera (cada carrera se asocia a una o más líneas).
-- Filtros de estado (solo convocatorias abiertas / ocultar finalizados), país, modalidad y sublíneas de investigación.
+- Exploración por las 9 líneas prioritarias de investigación ULima (nombre oficial y cantidad de congresos por línea). Un selector de carrera deja solo las líneas de esa carrera; al elegir una línea se ven sus carreras vinculadas y sus sublíneas. Cada tarjeta muestra sus líneas.
+- Filtros de estado (solo convocatorias abiertas / ocultar finalizados), país y modalidad.
 - Vista de tarjetas agrupadas por estado (los finalizados se muestran bajo demanda) o línea de tiempo por mes.
 - Modal de integridad: revisión por pares, indexación, organizadores, comité científico, programa, conflicto de intereses y dictamen.
 - Panel de próximos cierres.
 
 **Revistas**
-- Los mismos filtros de línea, carrera y sublínea, además de tipo de revista, APC y disciplina.
+- La misma exploración por carrera, línea y sublínea, además de filtros de tipo de revista, APC y disciplina.
 - Cuartiles Scopus por subcategoría, CiteScore e informe de evaluación.
 - La búsqueda acepta ISSN con o sin guion; si coincide con una revista observada, muestra un aviso con su informe.
 - Consulta por ISSN: indica si la revista está en el catálogo, si está observada o, si no figura, enlaza al formulario de solicitud de evaluación.
@@ -76,9 +76,9 @@ frontend/src/
 ├── shared/
 │   ├── constants.js         # URLs del protocolo y del formulario de solicitud
 │   ├── lineas_investigacion.json  # Líneas prioritarias y sublíneas (fuente única)
-│   ├── taxonomy.js          # Líneas (nombre corto, ícono) y carreras asociadas
+│   ├── taxonomy.js          # Líneas (número, ícono) y carreras asociadas
 │   ├── hooks/               # useCatalogFilters, useBodyScrollLock
-│   └── components/          # DashboardLayout, Modal, LineFilter, SidebarFilter,
+│   └── components/          # DashboardLayout, Modal, ResearchLines, LineTags, SidebarFilter,
 │                            # StatsStrip, InfoPanel, EmptyState
 └── modules/
     ├── congresos/           # CongresosModule, utils.js (fechas, urgencia, dictamen) y componentes
@@ -93,7 +93,7 @@ Las 9 líneas y sus sublíneas oficiales ([ulima.edu.pe](https://www.ulima.edu.p
 
 - **Carreras**: la asociación carrera → líneas está en `frontend/src/shared/taxonomy.js` (`CAREERS`).
 - **Revistas**: `process_revistas.py` traduce cada subárea Scopus a sublíneas (`AREA_TO_SUBLINEAS` y `SCOPUS_TO_SUBLINEAS`). Las revistas sin equivalente en Scopus se pueden clasificar a mano por ISSN en `CLASIFICACION_MANUAL`.
-- **Congresos**: `process_congresos.py` compara cada temática de la hoja con las sublíneas y sus `DESCRIPTORES`; se asignan hasta 4 sublíneas, las que reúnen más temáticas.
+- **Congresos**: `clasificador_congresos.py` busca cada temática de la hoja en el vocabulario de cada sublínea (`DESCRIPTORES`). Una temática puede tocar varias sublíneas, y una línea se asigna si reúne al menos el 8 % de las temáticas reconocidas. Las líneas quedan ordenadas de mayor a menor presencia, y ese orden es el que muestran las tarjetas. Al regenerar los datos, `process_congresos.py` lista los congresos sin línea y las temáticas sin clasificar: si alguna debería contar, se agrega su frase a `DESCRIPTORES`.
 
 ## Analítica
 

@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalCongresses": 29,
-    "lastUpdated": "2026-10-23 11:20:51",
+    "lastUpdated": "2026-11-06 11:40:43",
     "version": "2.2"
   },
   "taxonomy": {
@@ -65,16 +65,25 @@
       "nombreCompleto": "24th LACCEI International Multi-Conference for Engineering, Education and Technology",
       "disciplina": "",
       "linea": [
-        "Transformación digital, datos e inteligencia tecnológica",
-        "Gestión, innovación y competitividad empresarial",
         "Educación, desarrollo humano e inclusión social",
-        "Territorio, ciudades, infraestructura y movilidad sostenible"
+        "Gestión, innovación y competitividad empresarial",
+        "Transformación digital, datos e inteligencia tecnológica",
+        "Ambiente, recursos naturales, energía y cambio climático"
       ],
       "sublinea": [
-        "Plataformas digitales, interoperabilidad y datos abiertos",
         "Productividad, innovación, automatización y manufactura avanzada",
         "Educación, formación, competencias y desarrollo del talento",
-        "Territorio, infraestructura, desarrollo urbano sostenible, movilidad, vivienda y espacio público"
+        "Plataformas digitales, interoperabilidad y datos abiertos",
+        "Desigualdad, vulnerabilidad, inclusión e integración social",
+        "Inteligencia artificial: gobernanza y aplicaciones",
+        "Ciberseguridad, protección de datos y tecnologías avanzadas",
+        "Biodiversidad, calidad ambiental y control de la contaminación",
+        "Economía circular, cambio climático, resiliencia y gestión del riesgo de desastres",
+        "Gestión y administración humanista",
+        "Energía, minería y transición hacia sistemas productivos sostenibles",
+        "Emprendimiento, mipyme, escalamiento y articulación productiva",
+        "Desarrollo humano, curso de vida, aprendizaje y convivencia",
+        "Agua, saneamiento y seguridad de los recursos hídricos"
       ],
       "fechaInicio": "2026-07-15",
       "fechaFin": "2026-07-17",
@@ -104,15 +113,25 @@
       "disciplina": "",
       "linea": [
         "Transformación digital, datos e inteligencia tecnológica",
-        "Gestión, innovación y competitividad empresarial",
         "Ambiente, recursos naturales, energía y cambio climático",
+        "Gestión, innovación y competitividad empresarial",
+        "Salud integral, bienestar e innovación sanitaria",
         "Agroindustria, alimentación y bioeconomía"
       ],
       "sublinea": [
-        "Ciberseguridad, protección de datos y tecnologías avanzadas",
         "Productividad, innovación, automatización y manufactura avanzada",
+        "Inteligencia artificial: gobernanza y aplicaciones",
+        "Ciberseguridad, protección de datos y tecnologías avanzadas",
+        "Prevención, diagnóstico, vigilancia e innovación en salud",
+        "Inclusión, cultura digital e interacción persona-tecnología",
         "Energía, minería y transición hacia sistemas productivos sostenibles",
-        "Bioeconomía y biotecnología"
+        "Bioeconomía y biotecnología",
+        "Biodiversidad, calidad ambiental y control de la contaminación",
+        "Gestión, acceso, salud digital y transformación de los servicios sanitarios",
+        "Economía circular, cambio climático, resiliencia y gestión del riesgo de desastres",
+        "Plataformas digitales, interoperabilidad y datos abiertos",
+        "Agua, saneamiento y seguridad de los recursos hídricos",
+        "Agricultura, agroindustria y productividad rural"
       ],
       "fechaInicio": "2026-10-15",
       "fechaFin": "2026-10-16",
@@ -141,12 +160,16 @@
       "nombreCompleto": "14th World Conference on Information Systems and Technologies",
       "disciplina": "",
       "linea": [
-        "Transformación digital, datos e inteligencia tecnológica"
+        "Transformación digital, datos e inteligencia tecnológica",
+        "Salud integral, bienestar e innovación sanitaria"
       ],
       "sublinea": [
-        "Inclusión, cultura digital e interacción persona-tecnología",
         "Plataformas digitales, interoperabilidad y datos abiertos",
-        "Inteligencia artificial: gobernanza y aplicaciones"
+        "Inclusión, cultura digital e interacción persona-tecnología",
+        "Inteligencia artificial: gobernanza y aplicaciones",
+        "Ciberseguridad, protección de datos y tecnologías avanzadas",
+        "Prevención, diagnóstico, vigilancia e innovación en salud",
+        "Gestión, acceso, salud digital y transformación de los servicios sanitarios"
       ],
       "fechaInicio": "2026-03-31",
       "fechaFin": "2026-04-02",
@@ -175,13 +198,16 @@
       "nombreCompleto": "17th Annual International Conference on Biologically Inspired Cognitive Architectures",
       "disciplina": "",
       "linea": [
-        "Transformación digital, datos e inteligencia tecnológica",
-        "Educación, desarrollo humano e inclusión social"
+        "Educación, desarrollo humano e inclusión social",
+        "Transformación digital, datos e inteligencia tecnológica"
       ],
       "sublinea": [
+        "Neurociencia, cognición y comportamiento",
         "Inteligencia artificial: gobernanza y aplicaciones",
         "Desarrollo humano, curso de vida, aprendizaje y convivencia",
-        "Neurociencia, cognición y comportamiento"
+        "Educación, formación, competencias y desarrollo del talento",
+        "Inclusión, cultura digital e interacción persona-tecnología",
+        "Ciberseguridad, protección de datos y tecnologías avanzadas"
       ],
       "fechaInicio": "2026-09-09",
       "fechaFin": "2026-09-12",
@@ -213,7 +239,8 @@
         "Transformación digital, datos e inteligencia tecnológica"
       ],
       "sublinea": [
-        "Inteligencia artificial: gobernanza y aplicaciones"
+        "Inteligencia artificial: gobernanza y aplicaciones",
+        "Inclusión, cultura digital e interacción persona-tecnología"
       ],
       "fechaInicio": "2026-11-18",
       "fechaFin": "2026-11-20",
@@ -242,15 +269,13 @@
       "nombreCompleto": "World Symposium on Artificial Intelligence for Climate Change Adaptation and Mitigation",
       "disciplina": "",
       "linea": [
-        "Gobernanza, integridad, justicia y seguridad",
         "Transformación digital, datos e inteligencia tecnológica",
         "Ambiente, recursos naturales, energía y cambio climático"
       ],
       "sublinea": [
-        "Gestión pública, calidad regulatoria y evaluación de políticas públicas",
         "Inteligencia artificial: gobernanza y aplicaciones",
-        "Energía, minería y transición hacia sistemas productivos sostenibles",
-        "Economía circular, cambio climático, resiliencia y gestión del riesgo de desastres"
+        "Economía circular, cambio climático, resiliencia y gestión del riesgo de desastres",
+        "Energía, minería y transición hacia sistemas productivos sostenibles"
       ],
       "fechaInicio": "2026-05-07",
       "fechaFin": "2026-05-08",
@@ -279,14 +304,13 @@
       "nombreCompleto": "11th International Conference on Internet of Things and Big Data Systems",
       "disciplina": "",
       "linea": [
-        "Transformación digital, datos e inteligencia tecnológica",
-        "Territorio, ciudades, infraestructura y movilidad sostenible"
+        "Transformación digital, datos e inteligencia tecnológica"
       ],
       "sublinea": [
         "Plataformas digitales, interoperabilidad y datos abiertos",
-        "Inteligencia artificial: gobernanza y aplicaciones",
         "Ciberseguridad, protección de datos y tecnologías avanzadas",
-        "Territorio, infraestructura, desarrollo urbano sostenible, movilidad, vivienda y espacio público"
+        "Inteligencia artificial: gobernanza y aplicaciones",
+        "Inclusión, cultura digital e interacción persona-tecnología"
       ],
       "fechaInicio": "2026-05-21",
       "fechaFin": "2026-05-23",
@@ -315,10 +339,17 @@
       "nombreCompleto": "28th International Conference on Human-Computer Interaction",
       "disciplina": "",
       "linea": [
-        "Transformación digital, datos e inteligencia tecnológica"
+        "Transformación digital, datos e inteligencia tecnológica",
+        "Educación, desarrollo humano e inclusión social"
       ],
       "sublinea": [
-        "Inclusión, cultura digital e interacción persona-tecnología"
+        "Inclusión, cultura digital e interacción persona-tecnología",
+        "Inteligencia artificial: gobernanza y aplicaciones",
+        "Desigualdad, vulnerabilidad, inclusión e integración social",
+        "Ciberseguridad, protección de datos y tecnologías avanzadas",
+        "Educación, formación, competencias y desarrollo del talento",
+        "Desarrollo humano, curso de vida, aprendizaje y convivencia",
+        "Neurociencia, cognición y comportamiento"
       ],
       "fechaInicio": "2026-07-26",
       "fechaFin": "2026-07-31",
@@ -350,7 +381,8 @@
         "Transformación digital, datos e inteligencia tecnológica"
       ],
       "sublinea": [
-        "Inteligencia artificial: gobernanza y aplicaciones"
+        "Inteligencia artificial: gobernanza y aplicaciones",
+        "Inclusión, cultura digital e interacción persona-tecnología"
       ],
       "fechaInicio": "2026-05-25",
       "fechaFin": "2026-05-29",
@@ -382,7 +414,9 @@
         "Transformación digital, datos e inteligencia tecnológica"
       ],
       "sublinea": [
-        "Plataformas digitales, interoperabilidad y datos abiertos"
+        "Plataformas digitales, interoperabilidad y datos abiertos",
+        "Ciberseguridad, protección de datos y tecnologías avanzadas",
+        "Inteligencia artificial: gobernanza y aplicaciones"
       ],
       "fechaInicio": "2026-05-11",
       "fechaFin": "2026-05-15",
@@ -412,14 +446,15 @@
       "disciplina": "",
       "linea": [
         "Transformación digital, datos e inteligencia tecnológica",
-        "Gestión, innovación y competitividad empresarial",
         "Ambiente, recursos naturales, energía y cambio climático"
       ],
       "sublinea": [
-        "Plataformas digitales, interoperabilidad y datos abiertos",
         "Ciberseguridad, protección de datos y tecnologías avanzadas",
-        "Productividad, innovación, automatización y manufactura avanzada",
-        "Energía, minería y transición hacia sistemas productivos sostenibles"
+        "Energía, minería y transición hacia sistemas productivos sostenibles",
+        "Plataformas digitales, interoperabilidad y datos abiertos",
+        "Inteligencia artificial: gobernanza y aplicaciones",
+        "Inclusión, cultura digital e interacción persona-tecnología",
+        "Economía circular, cambio climático, resiliencia y gestión del riesgo de desastres"
       ],
       "fechaInicio": "2026-09-23",
       "fechaFin": "2026-09-25",
@@ -448,14 +483,20 @@
       "nombreCompleto": "30th International Congress on Project Management and Engineering",
       "disciplina": "",
       "linea": [
-        "Economía, finanzas, mercados y regulación",
         "Gestión, innovación y competitividad empresarial",
         "Ambiente, recursos naturales, energía y cambio climático",
+        "Economía, finanzas, mercados y regulación",
+        "Transformación digital, datos e inteligencia tecnológica",
+        "Territorio, ciudades, infraestructura y movilidad sostenible",
         "Agroindustria, alimentación y bioeconomía"
       ],
       "sublinea": [
-        "Gestión de riesgos, regulación y protección al consumidor",
         "Gestión y administración humanista",
+        "Productividad, innovación, automatización y manufactura avanzada",
+        "Gestión de riesgos, regulación y protección al consumidor",
+        "Plataformas digitales, interoperabilidad y datos abiertos",
+        "Territorio, infraestructura, desarrollo urbano sostenible, movilidad, vivienda y espacio público",
+        "Biodiversidad, calidad ambiental y control de la contaminación",
         "Energía, minería y transición hacia sistemas productivos sostenibles",
         "Agricultura, agroindustria y productividad rural"
       ],
@@ -486,11 +527,20 @@
       "nombreCompleto": "Simpósio Brasileiro de Jogos e Entretenimento Digital",
       "disciplina": "",
       "linea": [
-        "Transformación digital, datos e inteligencia tecnológica"
+        "Transformación digital, datos e inteligencia tecnológica",
+        "Educación, desarrollo humano e inclusión social",
+        "Salud integral, bienestar e innovación sanitaria"
       ],
       "sublinea": [
         "Inclusión, cultura digital e interacción persona-tecnología",
-        "Inteligencia artificial: gobernanza y aplicaciones"
+        "Prevención, diagnóstico, vigilancia e innovación en salud",
+        "Educación, formación, competencias y desarrollo del talento",
+        "Inteligencia artificial: gobernanza y aplicaciones",
+        "Desigualdad, vulnerabilidad, inclusión e integración social",
+        "Plataformas digitales, interoperabilidad y datos abiertos",
+        "Ciberseguridad, protección de datos y tecnologías avanzadas",
+        "Desarrollo humano, curso de vida, aprendizaje y convivencia",
+        "Salud mental, bienestar psicosocial y calidad de vida"
       ],
       "fechaInicio": "2026-09-29",
       "fechaFin": "2026-10-02",
@@ -519,15 +569,15 @@
       "nombreCompleto": "eCrime Researchers Summit (eCrime 2026)",
       "disciplina": "",
       "linea": [
-        "Gobernanza, integridad, justicia y seguridad",
         "Transformación digital, datos e inteligencia tecnológica",
-        "Gestión, innovación y competitividad empresarial"
+        "Gobernanza, integridad, justicia y seguridad"
       ],
       "sublinea": [
-        "Seguridad ciudadana, crimen organizado e inteligencia",
         "Inteligencia artificial: gobernanza y aplicaciones",
         "Ciberseguridad, protección de datos y tecnologías avanzadas",
-        "Productividad, innovación, automatización y manufactura avanzada"
+        "Seguridad ciudadana, crimen organizado e inteligencia",
+        "Inclusión, cultura digital e interacción persona-tecnología",
+        "Plataformas digitales, interoperabilidad y datos abiertos"
       ],
       "fechaInicio": "2026-11-03",
       "fechaFin": "2026-11-05",
@@ -556,10 +606,15 @@
       "nombreCompleto": "27th European Conference on Knowledge Management (ECKM 2026)",
       "disciplina": "",
       "linea": [
-        "Gestión, innovación y competitividad empresarial"
+        "Gestión, innovación y competitividad empresarial",
+        "Transformación digital, datos e inteligencia tecnológica"
       ],
       "sublinea": [
-        "Gestión y administración humanista"
+        "Gestión y administración humanista",
+        "Plataformas digitales, interoperabilidad y datos abiertos",
+        "Inteligencia artificial: gobernanza y aplicaciones",
+        "Productividad, innovación, automatización y manufactura avanzada",
+        "Marketing, comportamiento del consumidor, calidad y competitividad"
       ],
       "fechaInicio": "2026-09-03",
       "fechaFin": "2026-09-04",
@@ -589,13 +644,22 @@
       "disciplina": "",
       "linea": [
         "Transformación digital, datos e inteligencia tecnológica",
-        "Territorio, ciudades, infraestructura y movilidad sostenible"
+        "Gestión, innovación y competitividad empresarial",
+        "Economía, finanzas, mercados y regulación",
+        "Ambiente, recursos naturales, energía y cambio climático"
       ],
       "sublinea": [
-        "Plataformas digitales, interoperabilidad y datos abiertos",
         "Inteligencia artificial: gobernanza y aplicaciones",
+        "Plataformas digitales, interoperabilidad y datos abiertos",
+        "Financiamiento, intermediación, inversión e inclusión financiera",
         "Ciberseguridad, protección de datos y tecnologías avanzadas",
-        "Territorio, infraestructura, desarrollo urbano sostenible, movilidad, vivienda y espacio público"
+        "Gestión y administración humanista",
+        "Productividad, innovación, automatización y manufactura avanzada",
+        "Cadenas de suministro e infraestructura productiva",
+        "Energía, minería y transición hacia sistemas productivos sostenibles",
+        "Economía circular, cambio climático, resiliencia y gestión del riesgo de desastres",
+        "Gestión de riesgos, regulación y protección al consumidor",
+        "Marketing, comportamiento del consumidor, calidad y competitividad"
       ],
       "fechaInicio": "2026-07-19",
       "fechaFin": "2026-07-20",
@@ -625,13 +689,18 @@
       "disciplina": "",
       "linea": [
         "Transformación digital, datos e inteligencia tecnológica",
-        "Gestión, innovación y competitividad empresarial"
+        "Gestión, innovación y competitividad empresarial",
+        "Educación, desarrollo humano e inclusión social"
       ],
       "sublinea": [
-        "Inclusión, cultura digital e interacción persona-tecnología",
         "Plataformas digitales, interoperabilidad y datos abiertos",
+        "Inteligencia artificial: gobernanza y aplicaciones",
+        "Productividad, innovación, automatización y manufactura avanzada",
+        "Educación, formación, competencias y desarrollo del talento",
         "Ciberseguridad, protección de datos y tecnologías avanzadas",
-        "Productividad, innovación, automatización y manufactura avanzada"
+        "Inclusión, cultura digital e interacción persona-tecnología",
+        "Emprendimiento, mipyme, escalamiento y articulación productiva",
+        "Neurociencia, cognición y comportamiento"
       ],
       "fechaInicio": "2026-09-07",
       "fechaFin": "2026-09-11",
@@ -660,15 +729,11 @@
       "nombreCompleto": "6th IEEE MTT-S Latin America Microwave Conference",
       "disciplina": "",
       "linea": [
-        "Transformación digital, datos e inteligencia tecnológica",
-        "Gestión, innovación y competitividad empresarial",
-        "Salud integral, bienestar e innovación sanitaria"
+        "Transformación digital, datos e inteligencia tecnológica"
       ],
       "sublinea": [
-        "Plataformas digitales, interoperabilidad y datos abiertos",
-        "Inteligencia artificial: gobernanza y aplicaciones",
-        "Productividad, innovación, automatización y manufactura avanzada",
-        "Prevención, diagnóstico, vigilancia e innovación en salud"
+        "Ciberseguridad, protección de datos y tecnologías avanzadas",
+        "Inteligencia artificial: gobernanza y aplicaciones"
       ],
       "fechaInicio": "2026-12-09",
       "fechaFin": "2026-12-11",
@@ -697,12 +762,17 @@
       "nombreCompleto": "16th International Conference on Advanced Computer Information Technologies (ACIT’2026)",
       "disciplina": "",
       "linea": [
-        "Transformación digital, datos e inteligencia tecnológica"
+        "Transformación digital, datos e inteligencia tecnológica",
+        "Economía, finanzas, mercados y regulación",
+        "Educación, desarrollo humano e inclusión social"
       ],
       "sublinea": [
         "Plataformas digitales, interoperabilidad y datos abiertos",
         "Inteligencia artificial: gobernanza y aplicaciones",
-        "Ciberseguridad, protección de datos y tecnologías avanzadas"
+        "Política económica, fiscal, tributaria y formalización",
+        "Ciberseguridad, protección de datos y tecnologías avanzadas",
+        "Educación, formación, competencias y desarrollo del talento",
+        "Neurociencia, cognición y comportamiento"
       ],
       "fechaInicio": "2026-09-02",
       "fechaFin": "2026-09-04",
@@ -731,10 +801,15 @@
       "nombreCompleto": "22nd European Conference on Management, Leadership and Governance)",
       "disciplina": "",
       "linea": [
-        "Gestión, innovación y competitividad empresarial"
+        "Gestión, innovación y competitividad empresarial",
+        "Transformación digital, datos e inteligencia tecnológica"
       ],
       "sublinea": [
-        "Gestión y administración humanista"
+        "Gestión y administración humanista",
+        "Productividad, innovación, automatización y manufactura avanzada",
+        "Inclusión, cultura digital e interacción persona-tecnología",
+        "Plataformas digitales, interoperabilidad y datos abiertos",
+        "Inteligencia artificial: gobernanza y aplicaciones"
       ],
       "fechaInicio": "2026-11-05",
       "fechaFin": "2026-11-06",
@@ -763,10 +838,12 @@
       "nombreCompleto": "ECRM 2026 (European Conference on Research Methods in Business & Management Studies)",
       "disciplina": "",
       "linea": [
+        "Transformación digital, datos e inteligencia tecnológica",
         "Gestión, innovación y competitividad empresarial"
       ],
       "sublinea": [
-        "Productividad, innovación, automatización y manufactura avanzada"
+        "Inteligencia artificial: gobernanza y aplicaciones",
+        "Gestión y administración humanista"
       ],
       "fechaInicio": "2026-08-06",
       "fechaFin": "2026-08-07",
@@ -795,12 +872,13 @@
       "nombreCompleto": "17th APCA International Conference on Automatic Control and Soft Computing",
       "disciplina": "",
       "linea": [
-        "Transformación digital, datos e inteligencia tecnológica",
-        "Gestión, innovación y competitividad empresarial"
+        "Gestión, innovación y competitividad empresarial",
+        "Transformación digital, datos e inteligencia tecnológica"
       ],
       "sublinea": [
+        "Productividad, innovación, automatización y manufactura avanzada",
         "Inteligencia artificial: gobernanza y aplicaciones",
-        "Productividad, innovación, automatización y manufactura avanzada"
+        "Ciberseguridad, protección de datos y tecnologías avanzadas"
       ],
       "fechaInicio": "2026-09-09",
       "fechaFin": "2026-09-11",
@@ -829,16 +907,18 @@
       "nombreCompleto": "12th ICACIT Symposium Advancing Quality, Artificial Intelligence, and Applied Innovation in Engineering and Computing Education ",
       "disciplina": "",
       "linea": [
-        "Gobernanza, integridad, justicia y seguridad",
-        "Transformación digital, datos e inteligencia tecnológica",
+        "Educación, desarrollo humano e inclusión social",
         "Gestión, innovación y competitividad empresarial",
-        "Educación, desarrollo humano e inclusión social"
+        "Transformación digital, datos e inteligencia tecnológica"
       ],
       "sublinea": [
-        "Gestión pública, calidad regulatoria y evaluación de políticas públicas",
-        "Inteligencia artificial: gobernanza y aplicaciones",
+        "Educación, formación, competencias y desarrollo del talento",
         "Productividad, innovación, automatización y manufactura avanzada",
-        "Educación, formación, competencias y desarrollo del talento"
+        "Desigualdad, vulnerabilidad, inclusión e integración social",
+        "Plataformas digitales, interoperabilidad y datos abiertos",
+        "Inteligencia artificial: gobernanza y aplicaciones",
+        "Gestión y administración humanista",
+        "Emprendimiento, mipyme, escalamiento y articulación productiva"
       ],
       "fechaInicio": "2026-10-21",
       "fechaFin": "2026-10-23",
@@ -868,12 +948,17 @@
       "disciplina": "",
       "linea": [
         "Transformación digital, datos e inteligencia tecnológica",
-        "Gestión, innovación y competitividad empresarial"
+        "Gestión, innovación y competitividad empresarial",
+        "Educación, desarrollo humano e inclusión social"
       ],
       "sublinea": [
         "Inclusión, cultura digital e interacción persona-tecnología",
         "Inteligencia artificial: gobernanza y aplicaciones",
-        "Productividad, innovación, automatización y manufactura avanzada"
+        "Marketing, comportamiento del consumidor, calidad y competitividad",
+        "Educación, formación, competencias y desarrollo del talento",
+        "Plataformas digitales, interoperabilidad y datos abiertos",
+        "Productividad, innovación, automatización y manufactura avanzada",
+        "Desigualdad, vulnerabilidad, inclusión e integración social"
       ],
       "fechaInicio": "2026-09-08",
       "fechaFin": "2026-09-10",
@@ -902,15 +987,22 @@
       "nombreCompleto": "14th International Conference on Asia Agriculture and Animal",
       "disciplina": "",
       "linea": [
-        "Gestión, innovación y competitividad empresarial",
+        "Agroindustria, alimentación y bioeconomía",
         "Ambiente, recursos naturales, energía y cambio climático",
-        "Agroindustria, alimentación y bioeconomía"
+        "Gestión, innovación y competitividad empresarial"
       ],
       "sublinea": [
+        "Agricultura, agroindustria y productividad rural",
         "Productividad, innovación, automatización y manufactura avanzada",
-        "Economía circular, cambio climático, resiliencia y gestión del riesgo de desastres",
         "Bioeconomía y biotecnología",
-        "Agricultura, agroindustria y productividad rural"
+        "Economía circular, cambio climático, resiliencia y gestión del riesgo de desastres",
+        "Energía, minería y transición hacia sistemas productivos sostenibles",
+        "Nutrición y seguridad alimentaria",
+        "Biodiversidad, calidad ambiental y control de la contaminación",
+        "Cadenas de suministro e infraestructura productiva",
+        "Agua, saneamiento y seguridad de los recursos hídricos",
+        "Emprendimiento, mipyme, escalamiento y articulación productiva",
+        "Marketing, comportamiento del consumidor, calidad y competitividad"
       ],
       "fechaInicio": "2027-01-08",
       "fechaFin": "2027-01-10",
@@ -939,15 +1031,14 @@
       "nombreCompleto": "6th Global Food Security Conference",
       "disciplina": "",
       "linea": [
-        "Economía, finanzas, mercados y regulación",
-        "Territorio, ciudades, infraestructura y movilidad sostenible",
-        "Agroindustria, alimentación y bioeconomía"
+        "Agroindustria, alimentación y bioeconomía",
+        "Economía, finanzas, mercados y regulación"
       ],
       "sublinea": [
-        "Financiamiento, intermediación, inversión e inclusión financiera",
-        "Territorio, infraestructura, desarrollo urbano sostenible, movilidad, vivienda y espacio público",
+        "Nutrición y seguridad alimentaria",
         "Agricultura, agroindustria y productividad rural",
-        "Nutrición y seguridad alimentaria"
+        "Comercio exterior, mercados y cadenas globales de valor",
+        "Financiamiento, intermediación, inversión e inclusión financiera"
       ],
       "fechaInicio": "2027-04-19",
       "fechaFin": "2027-04-22",
@@ -976,15 +1067,15 @@
       "nombreCompleto": "8th International Conference on Tourism Technology & Systems ",
       "disciplina": "",
       "linea": [
+        "Territorio, ciudades, infraestructura y movilidad sostenible",
         "Transformación digital, datos e inteligencia tecnológica",
         "Gestión, innovación y competitividad empresarial",
-        "Territorio, ciudades, infraestructura y movilidad sostenible",
         "Ambiente, recursos naturales, energía y cambio climático"
       ],
       "sublinea": [
+        "Turismo sostenible",
         "Plataformas digitales, interoperabilidad y datos abiertos",
         "Marketing, comportamiento del consumidor, calidad y competitividad",
-        "Turismo sostenible",
         "Economía circular, cambio climático, resiliencia y gestión del riesgo de desastres"
       ],
       "fechaInicio": "2026-11-12",

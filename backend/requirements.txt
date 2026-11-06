@@ -1,7 +1,6 @@
 openpyxl==3.1.2
 pandas
 gspread
-scikit-learn
 requests
 python-dateutil
 python-dotenv

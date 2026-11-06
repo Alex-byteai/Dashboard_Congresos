@@ -15,8 +15,8 @@ export default function RevistasFilterPanel({
     setFilters,
     tipos = [],
     disciplinas = [],
-    sublineas = [],
     onLineRemove,
+    onSublineRemove,
     onReset
 }) {
     const set = (key, value) => setFilters(prev => ({ ...prev, [key]: value }));
@@ -29,10 +29,10 @@ export default function RevistasFilterPanel({
         <SidebarFilter
             filters={filters}
             setFilters={setFilters}
-            sublineas={sublineas}
             applied={applied}
             onRemoveApplied={key => set(key, '')}
             onLineRemove={onLineRemove}
+            onSublineRemove={onSublineRemove}
             onReset={onReset}
         >
             <FilterGroup icon={Target} label="Tipo de Revista">

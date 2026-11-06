@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import {
-    ArrowUpRight, Stack, Layout, CaretDown, CaretUp, ShieldCheck, FilePlus, Buildings
+    ArrowUpRight, Stack, CaretDown, CaretUp, ShieldCheck, FilePlus, Buildings
 } from '@phosphor-icons/react';
 import EmptyState from '../../../shared/components/EmptyState';
+import LineTags from '../../../shared/components/LineTags';
 import IssnTags from './IssnTags';
-import { lineLabel } from '../../../shared/taxonomy';
 import { getApcBadgeClass, getWosCollections, isInWos } from '../utils';
 
-function RevistaCard({ r }) {
+function RevistaCard({ r, activeLines }) {
     const [isOpen, setIsOpen] = useState(false);
     const quartiles = r.categorias_scopus || [];
     const wosCollections = getWosCollections(r);
@@ -24,21 +24,15 @@ function RevistaCard({ r }) {
                 <h3 className="card-event__title" title={r.journal}>
                     {r.journal}
                 </h3>
-                {/* Editorial and Enfoque */}
-                <div className="card-event__categories">
-                    {r.publisher && (
+                {r.publisher && (
+                    <div className="card-event__categories">
                         <span className="card-event__cat-tag" title={`Editorial: ${r.publisher}`}>
                             <Buildings size={12} />
                             <span>{r.publisher}</span>
                         </span>
-                    )}
-                    {lineLabel(r.enfoque) && (
-                        <span className="card-event__cat-tag" title={`Línea prioritaria: ${r.enfoque}`}>
-                            <Layout size={12} />
-                            <span>{lineLabel(r.enfoque)}</span>
-                        </span>
-                    )}
-                </div>
+                    </div>
+                )}
+                <LineTags lineIds={r.lineas} activeLines={activeLines} />
             </div>
 
             {/* Scopus quartiles; journals outside Scopus (e.g. only in WoS) say so instead */}
@@ -138,7 +132,7 @@ function RevistaCard({ r }) {
     );
 }
 
-export default function RevistasList({ revistas, onRequestReview }) {
+export default function RevistasList({ revistas, activeLines = [], onRequestReview }) {
     if (revistas.length === 0) {
         return (
             <EmptyState title="No se encontraron revistas">
@@ -160,7 +154,7 @@ export default function RevistasList({ revistas, onRequestReview }) {
 
     return (
         <div className="cards-grid">
-            {revistas.map(r => <RevistaCard key={r.id} r={r} />)}
+            {revistas.map(r => <RevistaCard key={r.id} r={r} activeLines={activeLines} />)}
         </div>
     );
 }

@@ -4,12 +4,11 @@ import {
 } from '@phosphor-icons/react'
 
 import DashboardLayout from '../../shared/components/DashboardLayout'
-import LineFilter from '../../shared/components/LineFilter'
+import ResearchLines from '../../shared/components/ResearchLines'
 import StatsStrip from '../../shared/components/StatsStrip'
 import { InfoPanelItem, InfoPanelSection, ProtocolPanelSection } from '../../shared/components/InfoPanel'
-import useCatalogFilters from '../../shared/hooks/useCatalogFilters'
-import { sublinesFor } from '../../shared/taxonomy'
-import { SHOW_LINE_FILTER } from '../../shared/constants'
+import useCatalogFilters, { lineConstraint } from '../../shared/hooks/useCatalogFilters'
+import { tally } from '../../shared/taxonomy'
 import { loadRevistas, loadRevistasObservadas } from '../../core/services/data'
 import RevistasFilterPanel from './components/RevistasFilterPanel'
 import RevistasList from './components/RevistasList'
@@ -26,9 +25,24 @@ const EMPTY_FILTERS = {
     tipo: '',
     apc: '',
     disciplina: '',
+    carrera: '',
     lineas: [],
     sublineas: []
 }
+
+// Unique research lines and sublines of a journal, from its ULima classification
+const prepareRevista = (r) => {
+    const classification = r.clasificacion_ulima || []
+    return {
+        ...r,
+        bestQuartile: getBestQuartile(r),
+        lineas: [...new Set(classification.map(c => c.Linea))],
+        sublineas: [...new Set(classification.map(c => c.Sublinea))],
+    }
+}
+
+// Journal belongs to one of the given research lines (none given = all)
+const inLines = (r, lineas) => lineas.length === 0 || lineas.some(l => r.lineas.includes(l))
 
 // `params.search` comes from the hub's ISSN lookup ("Ver en el Catálogo").
 export default function RevistasModule({ onNavigate, params }) {
@@ -39,8 +53,8 @@ export default function RevistasModule({ onNavigate, params }) {
     const [showReviewModal, setShowReviewModal] = useState(false)
     const [showBadPractices, setShowBadPractices] = useState(false)
     const {
-        filters, setFilters, selectedCareers, activeCount,
-        toggleCareer, selectLine, removeLine, resetFilters
+        filters, setFilters, activeCount,
+        selectCareer, selectLine, removeLine, toggleSubline, resetFilters
     } = useCatalogFilters(EMPTY_FILTERS, { search: params?.search || '' })
 
     useEffect(() => {
@@ -49,7 +63,7 @@ export default function RevistasModule({ onNavigate, params }) {
             loadRevistasObservadas().catch(() => ({ revistas_observadas: [] }))
         ])
             .then(([revData, obsData]) => {
-                setRevistas((revData.revistas || []).map(r => ({ ...r, bestQuartile: getBestQuartile(r) })))
+                setRevistas((revData.revistas || []).map(prepareRevista))
                 setFacets({ tipos: revData.facets?.tipos || [], disciplinas: revData.facets?.disciplinas || [] })
                 setRevistasObservadas(obsData.revistas_observadas || [])
             })
@@ -57,33 +71,36 @@ export default function RevistasModule({ onNavigate, params }) {
             .finally(() => setLoading(false))
     }, [])
 
-    // Sublines of the selected lines that some journal actually has
-    const sublineas = useMemo(
-        () => sublinesFor(filters.lineas, new Set(revistas.flatMap(r => (r.clasificacion_ulima || []).map(c => c.Sublinea)))),
-        [filters.lineas, revistas]
-    )
-
-    const filtered = useMemo(() => {
-        const q = filters.search.toLowerCase().trim()
+    // Every filter except career / research line / subline, so the line counts reflect them
+    const { search, tipo, apc, disciplina, carrera, lineas, sublineas } = filters
+    const lineFilter = useMemo(() => lineConstraint({ lineas, carrera }), [lineas, carrera])
+    const baseRevistas = useMemo(() => {
+        const q = search.toLowerCase().trim()
         return revistas.filter(r => {
             const matchesSearch = !q ||
                 r.journal?.toLowerCase().includes(q) ||
                 r.publisher?.toLowerCase().includes(q) ||
                 r.enfoque?.toLowerCase().includes(q) ||
                 matchesIssn(r, q)
-            const matchesTipo = !filters.tipo || r.tipo === filters.tipo
-            const matchesApc = !filters.apc || r.tipo_apc === filters.apc
-            const matchesDisciplina = !filters.disciplina || (r.disciplinas || []).includes(filters.disciplina)
+            const matchesTipo = !tipo || r.tipo === tipo
+            const matchesApc = !apc || r.tipo_apc === apc
+            const matchesDisciplina = !disciplina || (r.disciplinas || []).includes(disciplina)
 
-            const classification = r.clasificacion_ulima || []
-            const matchesLinea = filters.lineas.length === 0 ||
-                filters.lineas.some(l => classification.some(c => c.Linea === l))
-            const matchesSublinea = filters.sublineas.length === 0 ||
-                filters.sublineas.some(s => classification.some(c => c.Sublinea === s))
-
-            return matchesSearch && matchesTipo && matchesApc && matchesDisciplina && matchesLinea && matchesSublinea
+            return matchesSearch && matchesTipo && matchesApc && matchesDisciplina
         })
-    }, [filters, revistas])
+    }, [revistas, search, tipo, apc, disciplina])
+
+    const filtered = useMemo(
+        () => baseRevistas.filter(r => inLines(r, lineFilter) &&
+            (sublineas.length === 0 || sublineas.some(s => r.sublineas.includes(s)))),
+        [baseRevistas, lineFilter, sublineas]
+    )
+
+    const lineCounts = useMemo(() => tally(baseRevistas.flatMap(r => r.lineas)), [baseRevistas])
+    const sublineCounts = useMemo(
+        () => tally(baseRevistas.filter(r => inLines(r, lineFilter)).flatMap(r => r.sublineas)),
+        [baseRevistas, lineFilter]
+    )
 
     // Observed journals aren't in the catalog, so a search for one would otherwise
     // just come back empty; they are matched by ISSN/E-ISSN or title.
@@ -119,8 +136,8 @@ export default function RevistasModule({ onNavigate, params }) {
                 setFilters={setFilters}
                 tipos={facets.tipos}
                 disciplinas={facets.disciplinas}
-                sublineas={sublineas}
                 onLineRemove={removeLine}
+                onSublineRemove={toggleSubline}
                 onReset={resetFilters}
             />
 
@@ -171,15 +188,17 @@ export default function RevistasModule({ onNavigate, params }) {
                 </div>
             ) : (
                 <>
-                    {SHOW_LINE_FILTER && (
-                        <LineFilter
-                            lineas={filters.lineas}
-                            selectedCareers={selectedCareers}
-                            onSelectLine={selectLine}
-                            onToggleCareer={toggleCareer}
-                            allLabel="Todas"
-                        />
-                    )}
+                    <ResearchLines
+                        lineCounts={lineCounts}
+                        sublineCounts={sublineCounts}
+                        carrera={carrera}
+                        lineas={lineas}
+                        sublineas={sublineas}
+                        onSelectCareer={selectCareer}
+                        onSelectLine={selectLine}
+                        onToggleSubline={toggleSubline}
+                        noun={['revista', 'revistas']}
+                    />
 
                     <StatsStrip items={stats} />
 
@@ -194,6 +213,7 @@ export default function RevistasModule({ onNavigate, params }) {
                     {(filtered.length > 0 || observedMatches.length === 0) && (
                         <RevistasList
                             revistas={filtered}
+                            activeLines={lineFilter}
                             onRequestReview={() => setShowReviewModal(true)}
                         />
                     )}

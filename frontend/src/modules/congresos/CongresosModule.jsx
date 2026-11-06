@@ -4,12 +4,11 @@ import {
 } from '@phosphor-icons/react'
 
 import DashboardLayout from '../../shared/components/DashboardLayout'
-import LineFilter from '../../shared/components/LineFilter'
+import ResearchLines from '../../shared/components/ResearchLines'
 import StatsStrip from '../../shared/components/StatsStrip'
 import { InfoPanelItem, InfoPanelSection, ProtocolPanelSection } from '../../shared/components/InfoPanel'
-import useCatalogFilters from '../../shared/hooks/useCatalogFilters'
-import { sublinesFor } from '../../shared/taxonomy'
-import { SHOW_LINE_FILTER } from '../../shared/constants'
+import useCatalogFilters, { lineConstraint } from '../../shared/hooks/useCatalogFilters'
+import { tally } from '../../shared/taxonomy'
 import { loadCongresos } from '../../core/services/data'
 import CongresosFilterPanel from './components/CongresosFilterPanel'
 import CongressList from './components/CongressList'
@@ -25,17 +24,21 @@ const EMPTY_FILTERS = {
     modality: '',
     onlyOpen: false,
     hideFinished: false,
+    carrera: '',
     lineas: [],
     sublineas: []
 }
+
+// Congress belongs to one of the given research lines (none given = all)
+const inLines = (event, lineas) => lineas.length === 0 || lineas.some(l => event.linea?.includes(l))
 
 export default function CongresosModule({ onNavigate }) {
     const [data, setData] = useState([])
     const [loading, setLoading] = useState(true)
     const [activeTab, setActiveTab] = useState('cards')
     const {
-        filters, setFilters, selectedCareers, activeCount,
-        toggleCareer, selectLine, removeLine, resetFilters
+        filters, setFilters, activeCount,
+        selectCareer, selectLine, removeLine, toggleSubline, resetFilters
     } = useCatalogFilters(EMPTY_FILTERS)
 
     useEffect(() => {
@@ -47,36 +50,42 @@ export default function CongresosModule({ onNavigate }) {
             .finally(() => setLoading(false))
     }, [])
 
-    const filteredEvents = useMemo(() => {
-        const q = filters.search.toLowerCase().trim()
+    // Every filter except career / research line / subline, so the line counts reflect them
+    const { search, country, modality, onlyOpen, hideFinished, carrera, lineas, sublineas } = filters
+    const lineFilter = useMemo(() => lineConstraint({ lineas, carrera }), [lineas, carrera])
+    const baseEvents = useMemo(() => {
+        const q = search.toLowerCase().trim()
         return data.filter(event => {
             const matchesSearch = !q ||
                 event.evento?.toLowerCase().includes(q) ||
                 event.nombreCompleto?.toLowerCase().includes(q) ||
                 event.disciplina?.toLowerCase().includes(q)
-            const matchesCountry = !filters.country || event.pais === filters.country
-            const matchesModality = !filters.modality || event.modalidad === filters.modality
-            const matchesStatus = (!filters.onlyOpen || event.status === 'open') &&
-                (!filters.hideFinished || event.status !== 'finished')
-            const matchesLinea = filters.lineas.length === 0 ||
-                filters.lineas.some(l => event.linea?.includes(l))
-            const matchesSublinea = filters.sublineas.length === 0 ||
-                filters.sublineas.some(s => event.sublinea?.includes(s))
+            const matchesCountry = !country || event.pais === country
+            const matchesModality = !modality || event.modalidad === modality
+            const matchesStatus = (!onlyOpen || event.status === 'open') &&
+                (!hideFinished || event.status !== 'finished')
 
-            return matchesSearch && matchesCountry && matchesModality && matchesStatus &&
-                matchesLinea && matchesSublinea
-        }).sort(compareByRelevance)
-    }, [data, filters])
+            return matchesSearch && matchesCountry && matchesModality && matchesStatus
+        })
+    }, [data, search, country, modality, onlyOpen, hideFinished])
+
+    const filteredEvents = useMemo(
+        () => baseEvents
+            .filter(event => inLines(event, lineFilter) &&
+                (sublineas.length === 0 || sublineas.some(s => event.sublinea?.includes(s))))
+            .sort(compareByRelevance),
+        [baseEvents, lineFilter, sublineas]
+    )
+
+    const lineCounts = useMemo(() => tally(baseEvents.flatMap(e => e.linea || [])), [baseEvents])
+    const sublineCounts = useMemo(
+        () => tally(baseEvents.filter(e => inLines(e, lineFilter)).flatMap(e => e.sublinea || [])),
+        [baseEvents, lineFilter]
+    )
 
     const countries = useMemo(
         () => [...new Set(data.map(e => e.pais).filter(Boolean))].sort(),
         [data]
-    )
-
-    // Sublines of the selected lines that some congress actually has
-    const sublineas = useMemo(
-        () => sublinesFor(filters.lineas, new Set(data.flatMap(e => e.sublinea || []))),
-        [filters.lineas, data]
     )
 
     const upcomingDeadlines = useMemo(
@@ -106,8 +115,8 @@ export default function CongresosModule({ onNavigate }) {
                 filters={filters}
                 setFilters={setFilters}
                 countries={countries}
-                sublineas={sublineas}
                 onLineRemove={removeLine}
+                onSublineRemove={toggleSubline}
                 onReset={resetFilters}
             />
 
@@ -183,19 +192,22 @@ export default function CongresosModule({ onNavigate }) {
                 </div>
             ) : (
                 <>
-                    {SHOW_LINE_FILTER && (
-                        <LineFilter
-                            lineas={filters.lineas}
-                            selectedCareers={selectedCareers}
-                            onSelectLine={selectLine}
-                            onToggleCareer={toggleCareer}
-                        />
-                    )}
+                    <ResearchLines
+                        lineCounts={lineCounts}
+                        sublineCounts={sublineCounts}
+                        carrera={carrera}
+                        lineas={lineas}
+                        sublineas={sublineas}
+                        onSelectCareer={selectCareer}
+                        onSelectLine={selectLine}
+                        onToggleSubline={toggleSubline}
+                        noun={['congreso', 'congresos']}
+                    />
 
                     <StatsStrip items={stats} />
 
                     {activeTab === 'cards'
-                        ? <CongressList events={filteredEvents} />
+                        ? <CongressList events={filteredEvents} activeLines={lineFilter} />
                         : <Timeline events={filteredEvents} />}
                 </>
             )}

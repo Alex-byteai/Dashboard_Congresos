@@ -14,8 +14,8 @@ export default function CongresosFilterPanel({
     filters,
     setFilters,
     countries = [],
-    sublineas = [],
     onLineRemove,
+    onSublineRemove,
     onReset
 }) {
     const set = (key, value) => setFilters(prev => ({ ...prev, [key]: value }));
@@ -32,10 +32,10 @@ export default function CongresosFilterPanel({
         <SidebarFilter
             filters={filters}
             setFilters={setFilters}
-            sublineas={sublineas}
             applied={applied}
             onRemoveApplied={removeApplied}
             onLineRemove={onLineRemove}
+            onSublineRemove={onSublineRemove}
             onReset={onReset}
         >
             <FilterGroup icon={Clock} label="Estado">

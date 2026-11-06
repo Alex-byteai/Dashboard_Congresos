@@ -2,13 +2,14 @@ import { useState } from 'react';
 import { MapPin, ArrowUpRight, CaretDown, CaretUp } from '@phosphor-icons/react';
 import { trackEvent } from '../../../core/services/analytics';
 import EmptyState from '../../../shared/components/EmptyState';
+import LineTags from '../../../shared/components/LineTags';
 import CongressIntegrityModal from './CongressIntegrityModal';
 import { VERDICTS } from '../verdicts';
 import {
     STATUSES, STATUS_ORDER, getStatusBadge, formatLocation, formatDate, formatDateRange, toExternalUrl
 } from '../utils';
 
-function CongressCard({ event, onOpenIntegrity }) {
+function CongressCard({ event, activeLines, onOpenIntegrity }) {
     const status = getStatusBadge(event);
     const verdict = VERDICTS[event.verdict];
     const VerdictIcon = verdict.icon;
@@ -39,6 +40,7 @@ function CongressCard({ event, onOpenIntegrity }) {
                         {event.modalidad && ` · ${event.modalidad}`}
                     </span>
                 </p>
+                <LineTags lineIds={event.linea || []} activeLines={activeLines} />
             </div>
 
             <dl className="card-event__facts">
@@ -89,7 +91,7 @@ function CongressCard({ event, onOpenIntegrity }) {
 }
 
 // Cards grouped by status (see STATUSES). `events` arrive sorted by compareByRelevance.
-export default function CongressList({ events }) {
+export default function CongressList({ events, activeLines = [] }) {
     const [integrityEvent, setIntegrityEvent] = useState(null);
     const [showFinished, setShowFinished] = useState(false);
 
@@ -135,7 +137,7 @@ export default function CongressList({ events }) {
                         {isExpanded && (
                             <div className="cards-grid">
                                 {sectionEvents.map(event => (
-                                    <CongressCard key={event.id} event={event} onOpenIntegrity={setIntegrityEvent} />
+                                    <CongressCard key={event.id} event={event} activeLines={activeLines} onOpenIntegrity={setIntegrityEvent} />
                                 ))}
                             </div>
                         )}

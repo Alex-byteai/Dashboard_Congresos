@@ -3,7 +3,6 @@
   "lineas": [
     {
       "nombre": "Gobernanza, integridad, justicia y seguridad",
-      "corto": "Gobernanza y justicia",
       "sublineas": [
         "Gestión pública, calidad regulatoria y evaluación de políticas públicas",
         "Integridad, control gubernamental y fiscalización",
@@ -13,7 +12,6 @@
     },
     {
       "nombre": "Economía, finanzas, mercados y regulación",
-      "corto": "Economía y finanzas",
       "sublineas": [
         "Política económica, fiscal, tributaria y formalización",
         "Comercio exterior, mercados y cadenas globales de valor",
@@ -23,7 +21,6 @@
     },
     {
       "nombre": "Transformación digital, datos e inteligencia tecnológica",
-      "corto": "Transformación digital",
       "sublineas": [
         "Inclusión, cultura digital e interacción persona-tecnología",
         "Plataformas digitales, interoperabilidad y datos abiertos",
@@ -33,7 +30,6 @@
     },
     {
       "nombre": "Gestión, innovación y competitividad empresarial",
-      "corto": "Gestión empresarial",
       "sublineas": [
         "Gestión y administración humanista",
         "Productividad, innovación, automatización y manufactura avanzada",
@@ -44,7 +40,6 @@
     },
     {
       "nombre": "Educación, desarrollo humano e inclusión social",
-      "corto": "Educación e inclusión",
       "sublineas": [
         "Desigualdad, vulnerabilidad, inclusión e integración social",
         "Educación, formación, competencias y desarrollo del talento",
@@ -54,7 +49,6 @@
     },
     {
       "nombre": "Salud integral, bienestar e innovación sanitaria",
-      "corto": "Salud y bienestar",
       "sublineas": [
         "Prevención, diagnóstico, vigilancia e innovación en salud",
         "Salud mental, bienestar psicosocial y calidad de vida",
@@ -63,7 +57,6 @@
     },
     {
       "nombre": "Territorio, ciudades, infraestructura y movilidad sostenible",
-      "corto": "Territorio y ciudades",
       "sublineas": [
         "Territorio, infraestructura, desarrollo urbano sostenible, movilidad, vivienda y espacio público",
         "Logística y distribución",
@@ -72,7 +65,6 @@
     },
     {
       "nombre": "Ambiente, recursos naturales, energía y cambio climático",
-      "corto": "Ambiente y energía",
       "sublineas": [
         "Biodiversidad, calidad ambiental y control de la contaminación",
         "Agua, saneamiento y seguridad de los recursos hídricos",
@@ -82,7 +74,6 @@
     },
     {
       "nombre": "Agroindustria, alimentación y bioeconomía",
-      "corto": "Agroindustria y alimentación",
       "sublineas": [
         "Bioeconomía y biotecnología",
         "Agricultura, agroindustria y productividad rural",
