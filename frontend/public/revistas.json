@@ -1,10 +1,10 @@
 {
   "metadata": {
     "totalRevistas": 250,
-    "publishers": 102,
+    "publishers": 106,
     "disciplinas": 22,
     "lineas": 9,
-    "lastUpdated": "2026-12-14 09:44:39",
+    "lastUpdated": "2026-12-14 09:54:54",
     "version": "2.0"
   },
   "taxonomy": {
@@ -66,7 +66,7 @@
       "journal": "Cadernos de Dereito Actual",
       "issn": "2340-860X",
       "eissn": "2386-5229",
-      "publisher": "N/A",
+      "publisher": "Xurists in Action Association",
       "disciplinas": [
         "Social Sciences"
       ],
@@ -113,7 +113,7 @@
       "journal": "RIED-Revista Iberoamericana de Educacion a Distancia",
       "issn": "1138-2783",
       "eissn": "1390-3306",
-      "publisher": "N/A",
+      "publisher": "AIESAD",
       "disciplinas": [
         "Social Sciences",
         "Computer Science"
@@ -161,7 +161,7 @@
       "journal": "Revista de Arquitectura (Bogotá)",
       "issn": "1657-0308",
       "eissn": "2357-626X",
-      "publisher": "N/A",
+      "publisher": "Universidad Católica de Colombia",
       "disciplinas": [],
       "cobertura": "N/A",
       "citeScore": null,
@@ -182,7 +182,7 @@
       "journal": "Revista de Estudios Historico-Juridicos",
       "issn": "0716-5455",
       "eissn": "0717-6260",
-      "publisher": "N/A",
+      "publisher": "Ediciones Universitarias de Valparaíso",
       "disciplinas": [
         "Social Sciences",
         "Arts and Humanities"
@@ -225,7 +225,7 @@
       "journal": "Science Communication",
       "issn": "1075-5470",
       "eissn": "1552-8545",
-      "publisher": "N/A",
+      "publisher": "SAGE",
       "disciplinas": [
         "Social Sciences"
       ],
@@ -261,7 +261,7 @@
       "journal": "Revista Chilena de Derecho y Tecnologia",
       "issn": "0719-2576",
       "eissn": "0719-2584",
-      "publisher": "N/A",
+      "publisher": "Universidad de Chile",
       "disciplinas": [
         "Social Sciences",
         "Computer Science"
@@ -315,7 +315,7 @@
       "journal": "Brazilian Journal of Political Economy",
       "issn": "0101-3157",
       "eissn": "1809-4538",
-      "publisher": "N/A",
+      "publisher": "Universidade de Sao Paulo. Museu de Zoologia",
       "disciplinas": [
         "Economics, Econometrics and Finance",
         "Social Sciences"
@@ -374,7 +374,7 @@
       "journal": "Journal of Applied Economics",
       "issn": "1514-0326",
       "eissn": "1667-6726",
-      "publisher": "N/A",
+      "publisher": "Taylor & Francis",
       "disciplinas": [
         "Economics, Econometrics and Finance"
       ],
@@ -410,7 +410,7 @@
       "journal": "Economic Change and Restructuring",
       "issn": "1573-9414",
       "eissn": "1574-0277",
-      "publisher": "N/A",
+      "publisher": "Springer Nature",
       "disciplinas": [
         "Economics, Econometrics and Finance"
       ],
@@ -446,7 +446,7 @@
       "journal": "Empirical Economics",
       "issn": "0377-7332",
       "eissn": "1435-8921",
-      "publisher": "N/A",
+      "publisher": "Springer Nature",
       "disciplinas": [
         "Mathematics",
         "Social Sciences",
@@ -782,7 +782,7 @@
       "journal": "Journal of Financial Economic Policy",
       "issn": "1757-6385",
       "eissn": "1757-6393",
-      "publisher": "N/A",
+      "publisher": "Emerald Publishing",
       "disciplinas": [
         "Economics, Econometrics and Finance"
       ],
@@ -13102,6 +13102,7 @@
   ],
   "facets": {
     "publishers": [
+      "AIESAD",
       "American Chemical Society",
       "American Institute of Mathematical Sciences",
       "American Institute of Physics",
@@ -13123,6 +13124,7 @@
       "Consejo General de la Psicología de España",
       "Copernicus Publications",
       "ESAN University",
+      "Ediciones Universitarias de Valparaíso",
       "Education Society of IEEE (Spanish Chapter)",
       "Elsevier",
       "Elsevier B.V.",
@@ -13144,7 +13146,6 @@
       "LLC CPC Business Perspectives",
       "Marcílio Alves",
       "Ministerio de Fomento",
-      "N/A",
       "Oxford University Press",
       "Pensoft Publishers",
       "Poder Judicial del Perú",
@@ -13186,6 +13187,7 @@
       "Universidad Pompeu Fabra",
       "Universidad de Antioquia",
       "Universidad de Cantabria",
+      "Universidad de Chile",
       "Universidad de Chile - Centro Interdisciplinario de Estudios en Bioetica",
       "Universidad de Guadalajara",
       "Universidad de La Sabana",
@@ -13198,12 +13200,14 @@
       "Universidad de Valparaiso",
       "Universidad del Bio Bio",
       "Universidade Estadual Paulista (UNESP)",
+      "Universidade de Sao Paulo. Museu de Zoologia",
       "Universitat Oberta de Catalunya",
       "University of Bahrain",
       "University of Medellin",
       "Vilnius Gediminas Technical University",
       "Walter de Gruyter",
-      "Wiley-Blackwell Publishing Ltd"
+      "Wiley-Blackwell Publishing Ltd",
+      "Xurists in Action Association"
     ],
     "tipos": [
       "Data Journal",
